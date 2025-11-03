@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mentes Brillantes — Agencia de Marketing</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy:#0b2545; /* Azul marino */
+      --coral:#ff6b61; /* Coral */
+      --mint:#bff0dc; /* Verde menta (suave) */
+      --lavender:#d8c9ff; /* Lavanda */
+      --gold:#d4af7f; /* Dorado suave */
+      --bg:#f7fbfb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --radius:12px;
+      --shadow: 0 6px 20px rgba(11,37,69,0.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,var(--bg) 0%, #ffffff 100%);
+      color:var(--navy);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    header{
+      background: linear-gradient(90deg, rgba(11,37,69,0.98) 0%, rgba(7,30,50,0.92) 100%);
+      color: #fff;
+      padding:18px 24px;
+      position:sticky;
+      top:0;
+      z-index:80;
+      box-shadow:0 4px 18px rgba(2,6,23,0.2);
+    }
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+    }
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{
+      width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--lavender),var(--coral));
+      display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--navy);
+      box-shadow: inset 0 -3px 8px rgba(0,0,0,0.06);
+    }
+    nav a{color:rgba(255,255,255,0.95);text-decoration:none;margin-left:14px;font-weight:600}
+    .cta{background:var(--coral);color:white;padding:10px 14px;border-radius:10px;font-weight:700;border:none;cursor:pointer}
+
+    main{padding:36px 18px}
+    .hero{
+      display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:40px;border-radius:16px;background:linear-gradient(180deg,rgba(184,204,255,0.07), rgba(191,240,220,0.03));box-shadow:var(--shadow);
+    }
+    .hero h1{font-size:28px;margin:0 0 8px}
+    .hero p{margin:0 0 18px;color:var(--muted)}
+    .login-wrap{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+    .login-btn{background:var(--coral);color:white;padding:10px 16px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+    .hero .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 16px rgba(15,23,42,0.06)}
+
+    section{margin:34px 0}
+    h2.section-title{display:flex;align-items:center;gap:12px;font-size:20px}
+    .lead{color:var(--muted);margin-top:8px}
+
+    /* Services */
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px}
+    .service{background:linear-gradient(180deg,rgba(255,255,255,1), rgba(255,255,255,0.9));padding:18px;border-radius:12px;box-shadow:var(--shadow);border:1px solid rgba(11,37,69,0.03)}
+    .service h3{margin:0 0 8px}
+    .service ul{margin:0;padding-left:18px;color:var(--muted)}
+
+    /* Plans */
+    .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:18px}
+    .plan{background:linear-gradient(180deg,var(--card),#fcfcfc);border-radius:14px;padding:18px;border:2px solid rgba(11,37,69,0.04);box-shadow:0 8px 30px rgba(11,37,69,0.04);position:relative}
+    .plan .badge{position:absolute;right:14px;top:14px;background:var(--lavender);padding:6px 10px;border-radius:10px;font-weight:700;color:var(--navy);font-size:12px}
+    .price{font-size:20px;font-weight:800;margin:12px 0}
+    .plan ul{margin:0;padding-left:18px}
+    .plan .buy{display:inline-block;margin-top:12px;padding:10px 12px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--coral),#ff8a75);color:white;font-weight:700;cursor:pointer}
+
+    /* About */
+    .values{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}
+    .value{background:linear-gradient(180deg,var(--lavender),#fff);padding:12px;border-radius:10px}
+
+    /* Blog */
+    .blog-list{margin-top:12px}
+    details{background:var(--card);padding:12px;border-radius:10px;margin-bottom:10px;border:1px solid rgba(11,37,69,0.03);box-shadow:var(--shadow)}
+    summary{font-weight:700;cursor:pointer}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    .contact-card{background:linear-gradient(180deg,#fff, #fafafa);padding:18px;border-radius:12px;box-shadow:var(--shadow)}
+    .contact-card a{color:var(--navy);font-weight:700}
+
+    footer{padding:24px;background:#fff;border-top:1px solid rgba(11,37,69,0.04);color:var(--muted)}
+
+    /* Forms & modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:140}
+    .modal{background:var(--card);padding:18px;border-radius:12px;max-width:480px;width:100%;box-shadow:0 18px 50px rgba(2,6,23,0.35)}
+    .form-row{display:flex;gap:8px}
+    .input{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(11,37,69,0.08)}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .contact-grid{grid-template-columns:1fr}
+      nav a{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">MB</div>
+        <div>
+          <div style="font-weight:800">Mentes Brillantes</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.85)">Agencia de marketing digital</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#sobre">Sobre Nosotros</a>
+        <a href="#blog">Blog</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#terminos">Términos</a>
+        <button class="cta" id="navContact">Contactar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- INICIO -->
+    <section id="inicio" class="hero">
+      <div>
+        <h1>¡Hola! ¿Listo para dar a conocer tu empresa?</h1>
+        <p class="lead">En Mentes Brillantes creemos que cada negocio tiene algo único que ofrecer. Te ayudamos a mostrar tu potencial con estrategias accesibles, creativas y efectivas.</p>
+
+        <div class="card" style="margin-top:16px">
+          <h3>🚀 Mentes Brillantes: Tu marca merece ser vista</h3>
+          <p>Somos una agencia de marketing digital orientada a emprendedores, marcas locales y empresas en crecimiento. Diseñamos estrategias que conectan con tu audiencia y hacen que tu proyecto destaque.</p>
+          <p style="margin-top:12px">¿Tienes una gran idea? Nosotros te ayudamos a que todos la conozcan.</p>
+          <div style="margin-top:14px;display:flex;gap:10px">
+            <button class="cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Contactar</button>
+            <button class="login-btn" id="openLogin">Iniciar sesión</button>
+          </div>
+        </div>
+
+      </div>
+
+      <aside class="card login-wrap">
+        <div style="font-weight:800;font-size:18px">¿Listo para comenzar?</div>
+        <p class="lead">Agenda una asesoría gratuita o solicita una cotización personalizada.</p>
+        <div style="width:100%">
+          <div style="display:flex;gap:8px;margin-bottom:8px"><input class="input" placeholder="Tu nombre" id="fakeName"><button class="login-btn" style="flex:0 0 auto" onclick="openContactFromHero()">Solicitar asesoría</button></div>
+          <small style="color:var(--muted)">También puedes enviarnos un correo a <strong>MENTESBRILLANTES@gmail.com</strong></small>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios">
+      <h2 class="section-title">🎯 Servicios que hacen brillar tu marca</h2>
+      <p class="lead">Ofrecemos soluciones accesibles y efectivas para que tu negocio se vea, se escuche y se recuerde.</p>
+
+      <div class="services-grid">
+        <div class="service">
+          <h3>✨ Branding</h3>
+          <ul>
+            <li>Diseño de logotipo, paleta, tipografía y manual de marca</li>
+            <li>Ideal para construir o renovar identidad</li>
+            <li>Beneficio: coherencia y reconocimiento</li>
+          </ul>
+        </div>
+        <div class="service">
+          <h3>🌐 Diseño Web</h3>
+          <ul>
+            <li>Sitios responsivos, optimizados para SEO</li>
+            <li>Ideal para emprendedores y negocios locales</li>
+            <li>Beneficio: presencia 24/7</li>
+          </ul>
+        </div>
+        <div class="service">
+          <h3>📱 Gestión de Redes Sociales</h3>
+          <ul>
+            <li>Contenido visual y escrito + calendario</li>
+            <li>Ideal para crecer en Instagram, TikTok y más</li>
+            <li>Beneficio: visibilidad y comunidad</li>
+          </ul>
+        </div>
+        <div class="service">
+          <h3>📈 Estrategia Digital</h3>
+          <ul>
+            <li>Diagnóstico, objetivos y asesoría en campañas</li>
+            <li>Ideal para crecimiento con ruta medible</li>
+            <li>Beneficio: inversión con propósito</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin-top:20px">💼 Planes orientativos</h3>
+      <div class="plans">
+        <div class="plan">
+          <div class="badge">Emprende</div>
+          <div style="font-size:15px;font-weight:700">Ideal para: Negocios nuevos</div>
+          <div class="price">$1,500 MXN</div>
+          <div>Incluye: Branding + 1 red social</div>
+          <ul>
+            <li>Asesoría inicial gratuita</li>
+            <li>Entrega de materiales listos</li>
+          </ul>
+          <button class="buy" onclick="bookPlan('Emprende')">Contratar</button>
+        </div>
+
+        <div class="plan">
+          <div class="badge">Presencia Web</div>
+          <div style="font-size:15px;font-weight:700">Ideal para: Empresas sin sitio</div>
+          <div class="price">$3,500 MXN</div>
+          <div>Incluye: Diseño web básico + SEO</div>
+          <ul>
+            <li>Asesoría inicial gratuita</li>
+            <li>Entrega de sitio responsivo</li>
+          </ul>
+          <button class="buy" onclick="bookPlan('Presencia Web')">Contratar</button>
+        </div>
+
+        <div class="plan">
+          <div class="badge">Impulsa</div>
+          <div style="font-size:15px;font-weight:700">Ideal para: Marcas en crecimiento</div>
+          <div class="price">$5,500 MXN</div>
+          <div>Incluye: Branding + redes + estrategia</div>
+          <ul>
+            <li>Asesoría inicial gratuita</li>
+            <li>Roadmap de crecimiento</li>
+          </ul>
+          <button class="buy" onclick="bookPlan('Impulsa')">Contratar</button>
+        </div>
+
+        <div class="plan">
+          <div class="badge">A la Medida</div>
+          <div style="font-size:15px;font-weight:700">Ideal para: Proyectos únicos</div>
+          <div class="price">Cotización directa</div>
+          <div>Incluye: Plan personalizado según tus metas</div>
+          <ul>
+            <li>Asesoría inicial gratuita</li>
+            <li>Propuesta personalizada</li>
+          </ul>
+          <button class="buy" onclick="bookPlan('A la Medida')">Solicitar cotización</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE NOSOTROS -->
+    <section id="sobre">
+      <h2 class="section-title">🌟 Sobre Nosotros</h2>
+      <p class="lead">Mentes Brillantes transforma ideas en resultados mediante estrategias creativas, digitales y medibles.</p>
+
+      <div style="display:grid;gap:10px;margin-top:12px">
+        <div class="contact-card">
+          <h3>Misión</h3>
+          <p>Impulsar el crecimiento de marcas mediante estrategias creativas, digitales y medibles que conecten con las emociones y necesidades de sus audiencias.</p>
+        </div>
+        <div class="contact-card">
+          <h3>Visión</h3>
+          <p>Ser la agencia de marketing referente en Toluca y México por nuestra innovación, ética profesional y capacidad de generar impacto real en la evolución de nuestros clientes.</p>
+        </div>
+
+        <h4 style="margin-top:6px">Valores</h4>
+        <div class="values">
+          <div class="value"><strong>Creatividad</strong><div style="font-size:13px;color:var(--muted)">Fomentamos ideas originales</div></div>
+          <div class="value"><strong>Transparencia</strong><div style="font-size:13px;color:var(--muted)">Comunicación honesta</div></div>
+          <div class="value"><strong>Excelencia</strong><div style="font-size:13px;color:var(--muted)">Cuidamos cada detalle</div></div>
+          <div class="value"><strong>Empatía</strong><div style="font-size:13px;color:var(--muted)">Escuchamos y entendemos</div></div>
+          <div class="value"><strong>Adaptabilidad</strong><div style="font-size:13px;color:var(--muted)">Evolucionamos con tendencias</div></div>
+          <div class="value"><strong>Colaboración</strong><div style="font-size:13px;color:var(--muted)">El poder del trabajo en equipo</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog">
+      <h2 class="section-title">💡 Ideas que Iluminan — El blog de Mentes Brillantes</h2>
+      <p class="lead">Este espacio comparte lo que funciona y lo que está cambiando en marketing digital. Haz clic en cada artículo para ver más.</p>
+
+      <div class="blog-list">
+        <details>
+          <summary>🧨 1) 5 errores comunes al lanzar tu marca</summary>
+          <div style="margin-top:10px">
+            <ol>
+              <li><strong>No definir tu identidad visual</strong><br>Tip: Invierte tiempo en definir tu estilo antes de publicar.</li>
+              <li><strong>Querer estar en todas las redes… sin estrategia</strong><br>Tip: Elige 1 o 2 redes donde esté tu audiencia.</li>
+              <li><strong>No tener una página web</strong><br>Tip: Aunque sea sencilla, asegúrate de tener presencia web.</li>
+              <li><strong>Copiar a otras marcas</strong><br>Tip: Usa tu historia y valores para diferenciarte.</li>
+              <li><strong>No medir resultados</strong><br>Tip: Usa herramientas gratuitas como Google Analytics.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary>💸 2) Cómo hacer que tu negocio se vea profesional sin gastar de más</summary>
+          <div style="margin-top:10px">
+            <ol>
+              <li>Usa herramientas gratuitas de diseño (Canva, Figma).</li>
+              <li>Crea una firma de correo profesional.</li>
+              <li>Tener una página web básica pero funcional.</li>
+              <li>Cuida tu redacción: usa herramientas para revisar ortografía.</li>
+              <li>Sé constante en tu imagen: plantillas y recursos.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary>🧭 3) ¿Qué debe tener tu primera página web?</summary>
+          <div style="margin-top:10px">
+            <ol>
+              <li>Inicio claro y directo</li>
+              <li>Servicios o productos</li>
+              <li>Sobre ti o tu empresa</li>
+              <li>Formulario de contacto</li>
+              <li>Diseño responsivo</li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary>🎯 4) Cómo definir tu propuesta de valor en 3 pasos</summary>
+          <div style="margin-top:10px">
+            <ol>
+              <li>Identifica tu cliente ideal</li>
+              <li>Define tu solución</li>
+              <li>Conecta emocionalmente</li>
+            </ol>
+            <p style="margin-top:8px"><em>Ejemplo:</em> "Ayudamos a emprendedores con visión a construir marcas que conectan, sin complicaciones ni costos excesivos."</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>✅ 5) Checklist para lanzar tu marca en redes sociales</summary>
+          <div style="margin-top:10px">
+            <ul>
+              <li>Identidad visual definida</li>
+              <li>Biografía optimizada</li>
+              <li>Contenido base (al menos 5 publicaciones)</li>
+              <li>Calendario de publicaciones</li>
+              <li>Hashtags y enlace de contacto</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <h2 class="section-title">📞 Contacto</h2>
+      <p class="lead">¿Listo para hacer brillar tu marca? Escríbenos, cuéntanos tu idea o agenda una asesoría gratuita.</p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Formulario rápido y funcional</h3>
+          <p>Déjanos tu nombre, correo y mensaje y te responderemos lo antes posible.</p>
+          <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSd01s4UOo0oA19g0BxAKhHLHbadgE2tXZa0pynJa8569cmAhg/viewform?usp=publish-editor" target="_blank" rel="noopener">Abrir formulario</a></p>
+
+          <h4 style="margin-top:12px">Información</h4>
+          <p>📍 San Bartolomé, Metepec, Estado de México, México</p>
+          <p>📧 <a href="mailto:MENTESBRILLANTES@gmail.com">MENTESBRILLANTES@gmail.com</a></p>
+          <p>📱 +52 729 265 5320</p>
+
+          <div style="margin-top:12px">
+            <button class="cta" onclick="document.getElementById('inicio').scrollIntoView({behavior:'smooth'})">Volver a Inicio</button>
+          </div>
+        </div>
+
+        <aside class="contact-card">
+          <h4>¿Prefieres agendar?</h4>
+          <p class="lead">Agenda una asesoría gratuita y hablemos de tu proyecto.</p>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <input class="input" id="agendaName" placeholder="Tu nombre">
+            <button class="login-btn" onclick="openContactFromHero()">Agendar</button>
+          </div>
+          <small style="color:var(--muted)">Te contactaremos por correo o WhatsApp.</small>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TERMINOS -->
+    <section id="terminos">
+      <h2 class="section-title">🔐 Política de Privacidad / Términos</h2>
+      <div style="margin-top:10px">
+        <h4>Política de Privacidad</h4>
+        <p>En Mentes Brillantes valoramos tu privacidad. Los datos que compartas serán tratados con confidencialidad y usados únicamente para fines relacionados con nuestros servicios.</p>
+        <ul>
+          <li>¿Qué datos recopilamos? Nombre, correo, teléfono y contenido del mensaje.</li>
+          <li>¿Para qué usamos tus datos? Para responder a consultas y ofrecer servicios y comunicaciones (solo si autorizas).</li>
+          <li>¿Compartimos tu información? No vendemos ni compartimos sin tu consentimiento.</li>
+          <li>¿Cómo protegemos tu información? Usamos plataformas seguras y buenas prácticas digitales.</li>
+        </ul>
+
+        <h4 style="margin-top:10px">Términos y Condiciones de Uso</h4>
+        <ul>
+          <li>Contenido informativo: La información puede cambiar sin previo aviso.</li>
+          <li>Propiedad intelectual: Textos, imágenes y logotipos son propiedad de Mentes Brillantes.</li>
+          <li>Uso adecuado: No usar el sitio con fines ilícitos.</li>
+          <li>Modificaciones: Nos reservamos el derecho de actualizar estas políticas.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Footer / CTA -->
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <strong>Mentes Brillantes</strong><div style="font-size:13px;color:var(--muted)">Ayudamos a que tu marca se vea y se recuerde.</div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button class="cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Contactar</button>
+          <a href="#terminos" style="color:var(--navy);font-weight:600">Términos & Privacidad</a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Modal de login / contacto simple -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 id="modalTitle">Iniciar sesión / Solicitar asesoría</h3>
+        <button onclick="closeModal()" style="background:none;border:none;font-size:18px;cursor:pointer">✕</button>
+      </div>
+      <p class="lead">Ingresa tus datos y te contactaremos pronto.</p>
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+        <input class="input" id="modalName" placeholder="Nombre">
+        <input class="input" id="modalEmail" placeholder="Correo electrónico">
+        <textarea class="input" id="modalMsg" placeholder="Mensaje" rows="4"></textarea>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button class="login-btn" onclick="submitModal()">Enviar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Interactividad básica
+    const modal = document.getElementById('modal');
+    document.getElementById('openLogin').addEventListener('click', ()=> modal.style.display='flex');
+    function closeModal(){ modal.style.display='none'; }
+    function submitModal(){
+      const name = document.getElementById('modalName').value || 'Amigo';
+      const email = document.getElementById('modalEmail').value || '';
+      alert('Gracias, ' + name + '. Hemos recibido tu mensaje y te responderemos a ' + email + '.');
+      closeModal();
+    }
+
+    function openContactFromHero(){
+      document.getElementById('contacto').scrollIntoView({behavior:'smooth'});
+    }
+
+    function bookPlan(plan){
+      alert('Gracias por elegir el plan \"' + plan + '\". Te contactaremos pronto para definir detalles.');
+      document.getElementById('contacto').scrollIntoView({behavior:'smooth'});
+    }
+
+    // nav contact button
+    document.getElementById('navContact').addEventListener('click', ()=> document.getElementById('contacto').scrollIntoView({behavior:'smooth'}));
+
+    // Close modal on backdrop click
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) closeModal(); });
+  </script>
+</body>
+</html>
